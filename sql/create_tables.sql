@@ -1,0 +1,18 @@
+CREATE USER expensio WITH PASSWORD 'expensio';
+GRANT ALL PRIVILEGES ON DATABASE expensio_db TO expensio;
+CREATE SCHEMA IF NOT EXISTS expensio AUTHORIZATION expensio;
+
+CREATE TABLE expensio.budgets (
+    id SERIAL PRIMARY KEY,
+    category VARCHAR(100) NOT NULL,
+    amount NUMERIC(10, 2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE expensio.expenses (
+    id SERIAL PRIMARY KEY,
+    amount NUMERIC(10, 2) NOT NULL,
+    category VARCHAR(100),
+    incurred_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
