@@ -2,6 +2,7 @@ package model
 
 import (
 	"context"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -14,7 +15,7 @@ type Budget struct {
 	ID        int
 	Category  string
 	Amount    float64
-	CreatedAt string
+	CreatedAt time.Time
 }
 
 type ExpensioImpl struct {

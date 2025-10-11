@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/colin-mcl/expensio/backend/model"
+	"github.com/colin-mcl/expensio/backend/server"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -26,6 +27,7 @@ import (
 //   - Handle expense tracking and management
 //   - Generate reports and summaries
 func main() {
+
 	conn_string := "user=admin password=admin dbname=expensio_db host=localhost port=5432 sslmode=disable"
 	conn, err := pgxpool.New(context.Background(), conn_string)
 	if err != nil {
@@ -33,19 +35,10 @@ func main() {
 		os.Exit(1)
 	}
 	defer conn.Close()
-	var greeting string
-	err = conn.QueryRow(context.Background(), "select 'Hello, world!'").Scan(&greeting)
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "QueryRow failed: %v\n", err)
-		os.Exit(1)
-	}
-	fmt.Println(greeting)
-	ExpensioImpl := model.NewExpensioModel(conn)
-	budgets, err := ExpensioImpl.GetAllBudgets()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error fetching budgets: %v\n", err)
-		os.Exit(1)
-	}
-	fmt.Printf("Budgets: %+v\n", budgets)
 
+	ExpensioImpl := model.NewExpensioModel(conn)
+	server := server.NewExpensioServer(ExpensioImpl)
+
+	server.InitRoutes()
+	server.Start()
 }
